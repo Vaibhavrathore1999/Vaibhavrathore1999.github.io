@@ -344,4 +344,4 @@ compress_html:
     envs: development
 
 # User-provided resume used by all download links.
-resume_url: /resume/Resume_Sep26.pdf
+resume_url: /files/cv.pdf

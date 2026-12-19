@@ -91,7 +91,13 @@ for job in CV["work"]:
     story.append(dated(text(job["position"]), month(job["startDate"]) + " - " + month(job["endDate"]), "<b>" + text(job["company"]) + "</b><br/>" + text(job["summary"])))
 story += section("Education")
 for item in CV["education"][:3]:
-    story.append(dated(text(item["studyType"] + " · " + item["institution"]), item["startDate"] + " - " + item["endDate"], text(item["area"]) + " · CPI " + text(item["gpa"])))
+    detail = text(item["area"])
+    if item.get("lab"):
+        detail += ' · <a color="' + ACCENT + '" href="' + text(item["labUrl"]) + '">' + text(item["lab"]) + "</a>"
+    if item.get("advisor"):
+        detail += ' · Advisor: <a color="' + ACCENT + '" href="' + text(item["advisorUrl"]) + '">' + text(item["advisor"]) + "</a>"
+    detail += " · CPI " + text(item["gpa"])
+    story.append(dated(text(item["studyType"] + " · " + item["institution"]), item["startDate"] + " - " + item["endDate"], detail))
 
 story.append(PageBreak())
 story += section("Recognition")
