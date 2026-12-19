@@ -1,8 +1,26 @@
 published:
+  - title: "NOMAD: Federated Generalized Category Discovery Across Unseen Domains"
+    id: nomad
+    group: main
+    topic: vision
+    image: "/images/papers/nomad.jpg"
+    affiliations: [IIT Bombay, MOFSL]
+    authors: "Vaibhav Rathore, Divyam Gupta, Mainak Singha, Neha Bhargava, Subhasis Chaudhuri, Elisa Ricci, Biplab Banerjee"
+    affiliation: "Vaibhav's affiliation: IIT Bombay"
+    venue: "ICLR 2027"
+    status: "Accepted"
+    summary: "Introduces the FedDG-GCD setting and NOMAD for discovering known and novel categories in unseen domains under decentralized non-IID data without sharing raw samples."
+    links:
+      - label: "Paper"
+        url: "https://openreview.net/pdf?id=KVuvTsBcky"
+      - label: "OpenReview"
+        url: "https://openreview.net/forum?id=KVuvTsBcky"
+
   - title: "HElIOS: Hyperbolic Generalized Category Discovery for Remote Sensing"
     id: helios
     group: main
     topic: vision
+    image: "/images/papers/helios.jpg"
     affiliations: [IIT Bombay]
     authors: "Sadia Hussain, Vaibhav Rathore, Divyam Gupta, Saurabh Prasad, Aleksandra Pizurica, Biplab Banerjee"
     affiliation: "Vaibhav's affiliation: IIT Bombay"
@@ -12,11 +30,16 @@ published:
     links:
       - label: "Paper"
         url: "https://arxiv.org/pdf/2612.00689v1"
+      - label: "Code"
+        url: "https://github.com/Vaibhavrathore1999/HELIOS"
+      - label: "Project"
+        url: "https://vaibhavrathore1999.github.io/HELIOS/"
 
   - title: "Align Before You Quantize: Making Leech Lattice Tokenization Work for Time Series"
     id: halo
     group: workshop
     topic: finance
+    image: "/images/papers/halo.jpg"
     affiliations: [MOFSL]
     note: Non-archival workshop
     authors: "Akanksh Adugani Vanjari, Vaibhav Rathore, Siddhant Gole, Siddharth Sureka, Neha Bhargava"
@@ -30,19 +53,21 @@ published:
     id: candlediff
     group: workshop
     topic: finance
+    image: "/images/papers/candlediff.jpg"
     affiliations: [MOFSL]
     note: Non-archival workshop
     authors: "Siddhant Gole, Nachiketa Ratnakar Patil, Vaibhav Rathore, Siddharth Sureka, Neha Bhargava"
     affiliation: "Vaibhav's affiliation: Motilal Oswal Financial Services"
     venue: "AI4F Workshop at ACM ICAIF 2026"
     status: "Accepted poster"
-    summary: "Introduces contextual diffusion for controllable firm-level OHLC generation with guaranteed candle geometry and market-aware conditioning."
+    summary: "Contextual DiT diffusion for quarter-length firm-level OHLC generation using a return-and-wick representation that guarantees valid candle geometry, point-in-time fundamentals, market-path conditioning, and a tunable market-coupling dial."
     links: []
 
   - title: "Position: Many Agents, Few Minds — Model Concentration as a Governance Metric for Agent-Native Financial Markets"
     id: many-agents
     group: workshop
     topic: finance
+    image: "/images/papers/many-agents.jpg"
     affiliations: [MOFSL]
     note: Non-archival workshop
     authors: "Vaibhav Rathore, Siddhant Gole, Siddharth Sureka, Neha Bhargava"
@@ -56,6 +81,7 @@ published:
     id: beyond-accuracy
     group: workshop
     topic: language
+    image: "/images/papers/beyond-accuracy.jpg"
     affiliations: [MOFSL, IIT Bombay]
     authors: "Shaanil Punglia, Dadhichi Telwadkar, Vaibhav Rathore, Siddharth Sureka, Neha Bhargava"
     venue: "Multi-LLL Workshop at AACL-IJCNLP 2026"
@@ -69,6 +95,7 @@ published:
     id: sutra
     group: main
     topic: language
+    image: "/images/papers/sutra.jpg"
     authors: "Vaibhav Rathore, Siddhant Gole, Dadhichi Telwadkar, Rooshil Bhatia, Maulik Ruparel, Siddharth Surekha, Neha Bhargava"
     venue: "Interspeech 2026"
     status: "Accepted"
@@ -85,6 +112,7 @@ published:
     id: m3qa
     group: main
     topic: multimodal
+    image: "/images/papers/m3qa.jpg"
     authors: "Anisha Saha, Vaibhav Rathore, Abhisek Tiwari, Akash Ghosh, Sai Ruthvik Edara, Sriparna Saha"
     venue: "ACM Transactions on Computing for Healthcare"
     status: "Published"
@@ -99,6 +127,7 @@ published:
     id: hidisc
     group: main
     topic: vision
+    image: "/images/papers/hidisc.jpg"
     authors: "Vaibhav Rathore, Divyam Gupta, Biplab Banerjee"
     venue: "NeurIPS 2025"
     status: "Published"
@@ -119,6 +148,7 @@ published:
     id: dg-gcd
     group: main
     topic: vision
+    image: "/images/papers/dg-gcd.jpg"
     authors: "Vaibhav Rathore, Shubhranil B, Saikat Dutta, Sarthak Mehrotra, Zsolt Kira, Biplab Banerjee"
     venue: "CVPR 2025"
     status: "Published"
@@ -139,17 +169,25 @@ published:
     id: pedestrian
     group: workshop
     topic: vision
+    image: "/images/papers/pedestrian.jpg"
     authors: "Dattaraj Salunkhe, Vaibhav Rathore, Biplab Banerjee"
     venue: "NewInML Workshop at NeurIPS 2026"
     status: "Poster"
-    summary: "Studies pedestrian attribute recognition under domain shift and open-world constraints."
+    summary: "Formalizes Generalized Zero-Shot Pedestrian Attribute Recognition under Domain Shift (GZS-DG-PAR) on MSP60K and introduces PerceptPAR, combining attribute-guided sparse cross-attention, a hybrid semantic-visual graph, and an evidential prediction head."
     links:
+      - label: "Paper"
+        url: "https://openreview.net/pdf?id=40htr6Tz8l"
+      - label: "OpenReview"
+        url: "https://openreview.net/forum?id=40htr6Tz8l"
+      - label: "NeurIPS"
+        url: "https://neurips.cc/virtual/2026/loc/paris/180070"
       - label: "alphaXiv"
         url: "https://www.alphaxiv.org/pdf/2611.pedestrian-attribute-domain-shift"
 
 ongoing:
   - title: "Scalaris: A Scalable Enterprise Memory Architecture for Conversational AI Assistants"
     id: scalaris
+    image: "/images/papers/scalaris.jpg"
     authors: "Devarsh Gandhi, Sarthak Pawar, Hemprasad Yashwant Badgujar, Vaibhav Rathore, Siddharth Sureka, Neha Bhargava"
     summary: "Develops a unified long- and short-term memory architecture for accurate, token-efficient retrieval in enterprise conversational systems."
     links:
@@ -159,10 +197,6 @@ ongoing:
   - title: "Zero-Shot or Fine-Tuned? Benchmarking Time-Series Foundation Models Across Indian and US Equity Markets"
     authors: "Ritik, Vaibhav Rathore, Nachiketa Ratnakar Patil, Siddhant Gole, Siddharth Sureka, Neha Bhargava"
     summary: "Benchmarks zero-shot, last-block, and full fine-tuning strategies for time-series foundation models across Indian and US equity data."
-
-  - title: "NOMAD: Federated Generalized Category Discovery Across Unseen Domains"
-    authors: "Vaibhav Rathore, Divyam Gupta, Mainak Singha, Neha Bhargava, Subhasis Chaudhuri, Elisa Ricci, Biplab Banerjee"
-    summary: "Studies known- and novel-category discovery in unseen domains when source data remains decentralized and non-IID."
 
   - title: "FoCUS: Bridging Fine-Grained Recognition and Open-World Discovery across Domains"
     authors: "Vaibhav Rathore, Divyam Gupta, Moloud Abdar, Subhasis Chaudhuri, Biplab Banerjee"

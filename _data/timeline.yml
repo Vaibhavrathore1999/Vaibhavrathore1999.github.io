@@ -32,6 +32,14 @@
   link: "/publications/#halo"
   link_label: "Explore the AI4F work"
 
+- year: "2026"
+  type: "Research"
+  title: "NOMAD accepted at ICLR 2027"
+  recent: true
+  summary: "My research on federated domain-generalized category discovery across unseen domains (FedDG-GCD) was accepted at ICLR 2027."
+  link: "/publications/#nomad"
+  link_label: "Read about NOMAD"
+
 - year: "2025"
   type: "Research"
   title: "DG-GCD research at CVPR and NeurIPS"

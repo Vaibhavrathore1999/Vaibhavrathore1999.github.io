@@ -1,10 +1,12 @@
 {% assign work = include.work %}
-<article class="publication" id="{{ work.id }}" data-filter-item data-topic="{{ work.topic }}" data-affiliation="{{ work.affiliations | join: '|' }}">
+<article class="publication pub-row" id="{{ work.id }}" data-filter-item data-topic="{{ work.topic }}" data-affiliation="{{ work.affiliations | join: '|' }}">
+  <a class="pub-thumb{% unless work.image %} pub-thumb-text{% endunless %}" href="{% if work.links.size > 0 %}{{ work.links.first.url }}{% else %}#{{ work.id }}{% endif %}"{% if work.links.size > 0 %} target="_blank" rel="noopener"{% endif %}>{% if work.image %}<img src="{{ work.image | relative_url }}" alt="{{ work.title | escape }} teaser figure" loading="lazy">{% else %}<span>{{ work.venue | escape }}</span><small>{{ work.status }}</small>{% endif %}</a>
+  <div class="pub-body">
   <p class="meta">{{ work.venue | escape }} <span aria-hidden="true">·</span> {{ work.status }}{% if work.note %} <span aria-hidden="true">·</span> {{ work.note }}{% endif %}</p>
   <h3>{{ work.title | escape }}</h3>
   <p class="authors">{{ work.authors | escape | replace: 'Vaibhav Rathore', '<strong>Vaibhav Rathore</strong>' }}</p>
   {% if work.affiliation %}<p class="affiliation">{{ work.affiliation | escape }}</p>{% endif %}
-  {% if work.links.size > 0 %}<div class="text-links publication-links">{% for link in work.links %}<a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}</div>{% endif %}
+  {% if work.links.size > 0 %}<div class="text-links publication-links">{% for link in work.links %}<a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }}</a>{% endfor %}</div>{% endif %}
   {% unless include.compact %}
   <details class="paper-details">
     <summary>Summary &amp; reference<span class="sr-only"> for {{ work.title | escape }}</span></summary>
@@ -14,4 +16,5 @@
     <span class="copy-status meta" aria-live="polite"></span>
   </details>
   {% endunless %}
+  </div>
 </article>
