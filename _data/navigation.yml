@@ -7,6 +7,8 @@ main:
     url: /#blog
   - title: "Experience"
     url: /#experience
+  - title: "Contact"
+    url: /#contact
   - title: "CV"
     url: /resume/Resume_Sep26.pdf
     download: true
