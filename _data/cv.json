@@ -33,6 +33,7 @@
       "company": "Motilal Oswal Financial Services Ltd. (MOFSL)",
       "position": "Senior AI Data Scientist",
       "logo": "/images/logos/mofsl.png",
+      "url": "https://www.motilaloswal.com",
       "startDate": "2025-11",
       "endDate": "Present",
       "summary": "AI Research Team; time-series and tabular foundation models for financial data, India-focused AI, Indic TTS/ASR tokenization, lip-sync systems, and research for top-tier venues. Public details are intentionally high-level because the work is proprietary."
@@ -41,6 +42,7 @@
       "company": "Vehant Technologies",
       "position": "Research Intern, Vehant Fellow Track",
       "logo": "/images/logos/vehant.png",
+      "url": "https://www.vehant.com",
       "startDate": "2025-09",
       "endDate": "2025-11",
       "summary": "Pedestrian Attribute Recognition using hyperbolic, graph-based, correlation-aware, and vision-language methods."
@@ -49,6 +51,7 @@
       "company": "Motilal Oswal Financial Services Ltd. (MOFSL)",
       "position": "Research Intern",
       "logo": "/images/logos/mofsl.png",
+      "url": "https://www.motilaloswal.com",
       "startDate": "2025-09",
       "endDate": "2025-10",
       "summary": "Evaluated lip-sync and Gaussian-Splatting approaches for synchronization and 3D avatars."
@@ -57,6 +60,7 @@
       "company": "Sony Research India",
       "position": "Research Intern",
       "logo": "/images/logos/sony.png",
+      "url": "https://www.sonyresearchindia.com",
       "startDate": "2025-05",
       "endDate": "2025-07",
       "summary": "3D lip synchronization using Gaussian Splatting and controllable 3D avatars."
@@ -65,6 +69,7 @@
       "company": "Clinical AI Assistance",
       "position": "Research & Development Intern",
       "logo": "/images/logos/clinicalai.png",
+      "url": "https://www.clinicalaiassistance.com",
       "startDate": "2024-05",
       "endDate": "2024-07",
       "summary": "LoRA fine-tuning and multimodal medical question answering."
@@ -73,6 +78,7 @@
       "company": "Reliance Industries Ltd.",
       "position": "Graduate Engineer Trainee",
       "logo": "/images/logos/reliance.png",
+      "url": "https://www.ril.com",
       "startDate": "2022-08",
       "endDate": "2023-07",
       "summary": "Predictive maintenance and operational analytics."
@@ -84,6 +90,7 @@
       "area": "Centre of Studies in Resources Engineering (CSRE)",
       "studyType": "Ph.D.",
       "logo": "/images/logos/iitb.png",
+      "url": "https://www.iitb.ac.in",
       "lab": "VImage Lab",
       "labUrl": "https://vimage.iitb.ac.in",
       "labLogo": "/images/logos/vimage.png",
@@ -101,6 +108,7 @@
       "area": "Artificial Intelligence and Data Science",
       "studyType": "M.S. by Research",
       "logo": "/images/logos/iitb.png",
+      "url": "https://www.minds.iitb.ac.in",
       "startDate": "2023",
       "endDate": "2025",
       "gpa": "9.31",
@@ -120,6 +128,7 @@
       "area": "Mechanical Engineering",
       "studyType": "B.Tech.",
       "logo": "/images/logos/mnnit.png",
+      "url": "https://www.mnnit.ac.in",
       "startDate": "2018",
       "endDate": "2022",
       "gpa": "9.10",
