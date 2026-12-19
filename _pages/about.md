@@ -11,7 +11,7 @@ redirect_from: [/about/, /about.html]
   <div>
     <h1 id="intro-title">Vaibhav Rathore</h1>
     <p class="intro-role">Ph.D. Scholar, IIT Bombay · Senior AI Data Scientist, MOFSL</p>
-    <p>I am a Ph.D. scholar at IIT Bombay and a Senior AI Data Scientist at Motilal Oswal Financial Services. I completed my M.S. by Research in AI and Data Science at C-MInDS, IIT Bombay, after studying Mechanical Engineering at MNNIT Allahabad.</p>
+    <p>I am a Ph.D. scholar at <a href="https://vimage.iitb.ac.in">VImage Lab</a>, IIT Bombay and a Senior AI Data Scientist at Motilal Oswal Financial Services. I completed my M.S. by Research in AI and Data Science at C-MInDS, IIT Bombay, after studying Mechanical Engineering at MNNIT Allahabad.</p>
     <p>My research focuses on learning systems that generalize across domains and discover new categories. I also work on multilingual models, multimodal learning, and financial AI.</p>
     <div class="text-links"><a href="{{ site.resume_url | relative_url }}" download>CV (PDF)</a><a href="mailto:{{ site.data.cv.basics.email }}">Email</a><a href="{{ site.author.googlescholar }}">Google Scholar</a><a href="https://github.com/Vaibhavrathore1999">GitHub</a><a href="{{ site.author.linkedin }}">LinkedIn</a></div>
   </div>
@@ -49,12 +49,12 @@ redirect_from: [/about/, /about.html]
 
 <section id="experience" class="home-section" aria-labelledby="experience-title">
   <h2 id="experience-title">Experience</h2>
-  <ul class="simple-experience">{% for job in site.data.cv.work %}<li><p class="meta">{{ job.startDate | append: '-01' | date: '%b %Y' }} – {% if job.endDate == 'Present' %}Present{% else %}{{ job.endDate | append: '-01' | date: '%b %Y' }}{% endif %}</p><div><h3>{{ job.position }}</h3><p>{{ job.company }}</p></div></li>{% endfor %}</ul>
+  <ul class="simple-experience">{% for job in site.data.cv.work %}<li><p class="meta">{{ job.startDate | append: '-01' | date: '%b %Y' }} – {% if job.endDate == 'Present' %}Present{% else %}{{ job.endDate | append: '-01' | date: '%b %Y' }}{% endif %}</p><div class="org-entry">{% if job.logo %}<img class="org-logo" src="{{ job.logo | relative_url }}" alt="{{ job.company }} logo" loading="lazy">{% endif %}<div><h3>{{ job.position }}</h3><p>{{ job.company }}</p></div></div></li>{% endfor %}</ul>
 </section>
 
 <section id="education" class="home-section" aria-labelledby="education-title">
   <h2 id="education-title">Education</h2>
-  <ul class="simple-experience">{% for item in site.data.cv.education limit:3 %}<li><p class="meta">{{ item.startDate }} – {{ item.endDate }}</p><div><h3>{{ item.studyType }} · {{ item.institution }}</h3><p>{{ item.area }}</p></div></li>{% endfor %}</ul>
+  <ul class="simple-experience">{% for item in site.data.cv.education limit:3 %}<li><p class="meta">{{ item.startDate }} – {{ item.endDate }}</p><div class="org-entry">{% if item.logo or item.labLogo %}<div class="org-logos">{% if item.logo %}<img class="org-logo" src="{{ item.logo | relative_url }}" alt="{{ item.institution }} logo" loading="lazy">{% endif %}{% if item.labLogo %}<a href="{{ item.labUrl }}" title="{{ item.lab }}"><img class="org-logo" src="{{ item.labLogo | relative_url }}" alt="{{ item.lab }} logo" loading="lazy"></a>{% endif %}</div>{% endif %}<div><h3>{{ item.studyType }} · {{ item.institution }}</h3><p>{{ item.area }}{% if item.lab %} · <a href="{{ item.labUrl }}">{{ item.lab }}</a>{% endif %}</p></div></div></li>{% endfor %}</ul>
 </section>
 
 <section id="awards" class="home-section" aria-labelledby="awards-title">
