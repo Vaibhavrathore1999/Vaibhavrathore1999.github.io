@@ -1,6 +1,7 @@
 {% include base_path %}
 
 <div class="page__footer-copyright minimal-footer">
-  <span>&copy; {{ site.time | date: '%Y' }} {{ site.name | default: site.title }}</span>
+  <span>&copy; {{ site.time | date: '%Y' }} {{ site.name | default: site.title }}<span id="busuanzi_container_site_pv" style="display:none"> · <span id="busuanzi_value_site_pv"></span> views</span><span id="busuanzi_container_page_pv" style="display:none"> · <span id="busuanzi_value_page_pv"></span> this page</span></span>
   <span><a href="mailto:{{ site.author.email }}">Email</a> · <a href="https://github.com/{{ site.author.github }}">GitHub</a> · <a href="{{ site.author.googlescholar }}">Scholar</a></span>
 </div>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
