@@ -9,7 +9,9 @@ published:
     venue: "WACV 2027"
     status: "Accepted"
     summary: "Introduces a hyperbolic framework for discovering known and novel categories in remote-sensing imagery."
-    links: []
+    links:
+      - label: "Paper"
+        url: "https://arxiv.org/pdf/2612.00689v1"
 
   - title: "Align Before You Quantize: Making Leech Lattice Tokenization Work for Time Series"
     id: halo
