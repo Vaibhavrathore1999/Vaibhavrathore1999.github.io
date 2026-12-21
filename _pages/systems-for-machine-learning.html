@@ -1,0 +1,17 @@
+---
+layout: portfolio
+title: "Reading Systems for Machine Learning"
+permalink: /blog/systems-for-machine-learning/
+series: systems-for-machine-learning
+eyebrow: "A mechanical engineer’s reading notes"
+description: "I’m working through Systems for Machine Learning by Mythili Vutukuru and Saksham Rathi. These are my notes in reading order, built around the questions I had and the examples that helped me understand each idea."
+---
+{% assign parts = site.posts | where: 'series', page.series | sort: 'part' %}
+{% for entry in parts %}
+  <article class="writing-row">
+    <p class="meta">{{ entry.date | date: '%B %Y' }}</p>
+    <h2><a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a></h2>
+    <p>{{ entry.excerpt }}</p>
+  </article>
+{% endfor %}
+<p class="essay-back"><a href="{{ '/medium/' | relative_url }}">← All writing</a></p>

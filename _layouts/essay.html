@@ -2,7 +2,11 @@
 layout: portfolio
 ---
 <article class="essay{% if page.course_reference %} course-reference{% endif %}">
-  <p class="meta essay-meta">{{ page.date | date: '%B %-d, %Y' }} · {{ content | number_of_words | divided_by: 180 | at_least: 1 }} min read · Mathematics</p>
+  <p class="meta essay-meta">{{ page.date | date: '%B %-d, %Y' }} · {{ content | number_of_words | divided_by: 180 | at_least: 1 }} min read · {{ page.essay_subject | default: 'Mathematics' | escape }}</p>
+  {% if page.series %}
+    {% assign series_url = '/blog/' | append: page.series | append: '/' | relative_url %}
+    <a href="{{ series_url }}">View all parts in reading order →</a>
+  {% endif %}
   <nav class="essay-toc" aria-label="Contents">
     <p class="eyebrow">In this article</p>
     {% if page.toc %}
@@ -19,8 +23,28 @@ layout: portfolio
     <button type="button" data-print-reference>Print notes</button>
   </div>
   {% endif %}
-  {% if page.course_reference %}
+  {% if page.course_reference or page.series %}
   {{ content | replace: '<table>', '<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable reference table"><table>' | replace: '</table>', '</table></div>' }}
   {% else %}{{ content }}{% endif %}
+  {% if page.series %}
+    {% assign parts = site.posts | where: 'series', page.series | sort: 'part' %}
+    <nav class="essay-series" aria-label="Reading order">
+      {% for entry in parts %}
+        {% if entry.url == page.url %}
+          {% unless forloop.first %}
+            {% assign previous_index = forloop.index0 | minus: 1 %}
+            {% assign earlier = parts[previous_index] %}
+            <a rel="prev" href="{{ earlier.url | relative_url }}">← Previous · {{ earlier.title | escape }}</a>
+          {% endunless %}
+          <a href="{{ series_url }}">All parts in this series</a>
+          {% unless forloop.last %}
+            {% assign later = parts[forloop.index] %}
+            <a rel="next" href="{{ later.url | relative_url }}">Next · {{ later.title | escape }} →</a>
+          {% endunless %}
+          {% break %}
+        {% endif %}
+      {% endfor %}
+    </nav>
+  {% endif %}
   <p class="essay-back"><a href="{{ '/medium/' | relative_url }}">← All writing</a></p>
 </article>

@@ -3,6 +3,13 @@
 .essay h2 { margin: 3.8rem 0 1.2rem; font-size: clamp(1.5rem, 4vw, 2rem); line-height: 1.25; letter-spacing: -.035em; scroll-margin-top: 2rem; }
 .essay h3 { margin: 2.6rem 0 1rem; font-size: 1.25rem; line-height: 1.4; }
 .essay .essay-meta { margin-top: 0; }
+.essay-series { display: grid; gap: .65rem; margin-top: 3rem; font-size: .95rem; }
+.essay pre { overflow-x: auto; padding: 1rem; background: var(--wash); font-size: .875rem; line-height: 1.6; }
+.essay :not(pre) > code { overflow-wrap: anywhere; font-size: .9em; }
+.essay:not(.course-reference) .table-scroll { overflow-x: auto; margin-block: 1.5rem; }
+.essay:not(.course-reference) table { width: 100%; border-collapse: collapse; font-size: .9rem; line-height: 1.5; }
+.essay:not(.course-reference) :is(th, td) { padding: .65rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.essay:not(.course-reference) th { background: var(--wash); }
 .essay-toc { border-block: 1px solid var(--line); padding: 1.5rem 0; margin: 2rem 0 3rem; font-size: .95rem; }
 .essay-toc ol { padding-left: 1.25rem; columns: 2; column-gap: 2rem; }
 .essay-toc li { break-inside: avoid; margin-bottom: .5rem; }
