@@ -1,0 +1,13 @@
+<figure class="gpu-fig">
+  <strong>One block of 64 GPU threads</strong>
+  {% for warp in (0..1) %}
+    {% assign first = warp | times: 32 %}
+    {% assign last = first | plus: 31 %}
+    <div class="bit-label"><b>Warp {{ warp }}</b><span>Threads {{ first }}–{{ last }}</span></div>
+    <div class="warp-strip" aria-hidden="true">
+      {% for thread in (first..last) %}<i{% if thread == 42 %} class="chosen"{% endif %}></i>{% endfor %}
+    </div>
+  {% endfor %}
+  <div class="thread-detail">Thread 42 → <span>c[42] = a[42] + b[42]</span></div>
+  <figcaption>Each mark is one thread. Count from 32 in the second warp and the eleventh mark is thread 42. The two rows show how threads are grouped. Either warp can run first.</figcaption>
+</figure>

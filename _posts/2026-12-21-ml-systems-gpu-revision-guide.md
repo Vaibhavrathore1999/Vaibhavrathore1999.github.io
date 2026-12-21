@@ -3,6 +3,7 @@ layout: essay
 title: "Reading Systems for Machine Learning, Part 1 — From PyTorch to the GPU"
 series: systems-for-machine-learning
 part: 1
+gpu_diagrams: true
 description: "My first set of reading notes follows a pressure calculation from a line of Python to the hardware that runs it."
 excerpt: "Follow one pressure conversion from NumPy to PyTorch and down to the GPU. Revisit cores, threads, CUDA, FP16 and BF16, memory bandwidth, and SIMD versus SIMT."
 date: 2026-12-21
@@ -36,18 +37,14 @@ A bit has two possible values, so 2, 3, and 4 bits give 4, 8, and 16 patterns. I
 
 Floating point is scientific notation in base 2. The **sign** records positive or negative. The **exponent** sets the scale and largely determines the range. The **fraction bits** control how finely we can distinguish nearby values at that scale.
 
-| Format | Sign bits | Exponent bits | Fraction bits | Bytes per value |
-|---|---:|---:|---:|---:|
-| FP32 | 1 | 8 | 23 | 4 |
-| FP16 | 1 | 5 | 10 | 2 |
-| BF16 | 1 | 8 | 7 | 2 |
+{% include ml-systems/bits.html %}
 
 FP16 and BF16 take the same space. FP16 gives finer precision where both formats can represent the values. BF16 has a wider range, similar to FP32’s. In a neural network, one **mixed precision** approach is to multiply weights and intermediate values stored in BF16 and accumulate the products in FP32. The extra precision in the running sum helps keep small contributions from disappearing during repeated rounding. A billion stored values take 4 GB in FP32 or 2 GB in BF16, counting the values alone.
 
 ## Cores and threads
 {: #threads}
 
-The machine shop example helped me separate the two. A **CPU core** resembles a general-purpose workstation that can follow its own sequence of instructions. A **CUDA core** resembles one arithmetic tool on a machine whose controller serves many tools. A **GPU thread** is one execution of a procedure, with its own input index and intermediate values. In the shop it’s an individual work order.
+I found it easier to separate cores and threads by thinking of a machine shop. A **CPU core** resembles a general-purpose workstation that can follow its own sequence of instructions. A **CUDA core** resembles one arithmetic tool on a machine whose controller serves many tools. A **GPU thread** is one execution of a procedure, with its own input index and intermediate values. In the shop it’s an individual work order.
 
 If I launch 10,000 threads for 10,000 cells, thread 42 can read `pressure[42]` and write `result[42]`. Thread 43 follows the same instructions for its own cell. The GPU schedules groups of threads and reuses the hardware as it works through them. The number of threads describes how I divided up the work. The number of cores describes hardware resources. [CUDA programming model](https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html)
 
@@ -80,6 +77,8 @@ __global__ void to_bar(const float* pa, float* bar, int count) {
 
 The index is the block number times the number of threads per block, plus the thread’s position in its block. A CPU launch of `to_bar<<<4, 256>>>(d_pa, d_bar, 1000)` creates 1,024 threads for 1,000 cells. Indices 1,000 through 1,023 skip the body. The CPU uses CUDA library functions such as `cudaMalloc` to reserve GPU memory and `cudaMemcpy` to copy data. [Writing CUDA kernels](https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/writing-cuda-kernels.html)
 
+{% include ml-systems/threads.html %}
+
 I keep the build tools separate in my notes. `nvcc` compiles CUDA C++ source. `gcc` is the compiler command commonly used for C and `g++` for ordinary C++. **CMake** reads a project description and can generate build rules for **Make**, which follows those rules and invokes the configured compiler.
 
 ## Where tensors live
@@ -98,6 +97,8 @@ pressure_bar = pressure_gpu / 100_000     # Computes on the GPU
 result_cpu = pressure_bar.cpu()           # Copies back to a PyTorch CPU tensor
 result_np = result_cpu.numpy()            # Use the result as a NumPy array
 ```
+
+{% include ml-systems/transfer.html %}
 
 The expected values are `1.0`, `2.5`, and `0.9` bar. `.cpu()` is enough for another PyTorch operation on the CPU. I’d use `.numpy()` to feed an existing NumPy analysis script, pass data to a tool that expects an array, or save it in NumPy’s `.npy` format. For a tensor tracked for gradients, `.detach().cpu().numpy()` exports its values outside that tracking. [PyTorch tensor to NumPy conversion](https://docs.pytorch.org/docs/stable/generated/torch.Tensor.numpy.html)
 
@@ -138,14 +139,22 @@ Here `jnp` is JAX’s NumPy-style array library, imported as `import jax.numpy a
 
 In matrix multiplication, a value in one row can be reused to calculate several output columns. The GPU can read pieces of a matrix, reuse those pieces, and keep partial sums in registers. If supplying bytes from GPU memory sets the speed, the calculation is **memory-bound**. If arithmetic sets the speed, it’s **compute-bound**. The same number of arithmetic operations can take less time when the inputs are reused and fewer bytes must be moved.
 
+{% include ml-systems/sum.html %}
+
 GPU hardware also specializes by operation. **CUDA cores** handle general arithmetic. **Tensor Cores** accelerate matrix multiply-and-add operations. **Special Function Units (SFUs)** speed up mathematical building blocks such as exponentials. An operation such as sigmoid can use an exponential along with ordinary arithmetic. A PyTorch tensor is the data being operated on. A Tensor Core is a piece of hardware.
 
 ## Why the SIMD loop looks sequential
 {: #parallel}
 
-**SIMD** means *Single Instruction, Multiple Data*. In the CPU example, a 256-bit vector register holds eight 32-bit floats. The code loads eight values from each input array and uses one vector instruction to add eight matching pairs. The `for` loop advances by **eight elements**, so with 16 elements it visits indices 0–7, then 8–15. The loop progresses in order. The eight additions within each vector instruction are the parallel work. Consecutive memory addresses tell me where the inputs are stored.
+**SIMD** means *Single Instruction, Multiple Data*. In the CPU example, a 256-bit vector register holds eight 32-bit floats. The code loads eight values from each input array and uses one vector instruction to add eight matching pairs. The `for` loop advances by **eight elements**, so with 16 elements it visits indices 0–7, then 8–15.
+
+{% include ml-systems/simd.html %}
+
+What confused me was the `i += 8`. It tells me which group the loop visits next. To see the parallelism, I have to look at what happens **inside** that iteration. One add instruction produces all eight sums, each from its own pair of inputs.
 
 **SIMT** means *Single Instruction, Multiple Threads*. For the GPU version I write `c[i] = a[i] + b[i]` for one thread, then launch threads with different indices. If I launch one block of 64 threads on an NVIDIA GPU, the GPU groups them into two **warps**, groups of 32 threads. An instruction can do the same operation for the active threads in a warp, each using its own values. If an `if` sends threads in one warp down different paths, the GPU can run those paths with different subsets of threads active. This is called **branch divergence**. [CUDA SIMT execution model](https://docs.nvidia.com/cuda/cuda-programming-guide/03-advanced/advanced-kernel-programming.html)
+
+{% include ml-systems/warps.html %}
 
 ## Check your understanding
 {: #recall}

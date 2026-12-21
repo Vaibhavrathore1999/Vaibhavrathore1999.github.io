@@ -1,0 +1,13 @@
+<figure class="gpu-fig">
+  <strong>How the bits are divided</strong>
+  <div class="bit-key"><span>Sign</span><span>Exponent</span><span>Fraction</span></div>
+  {% assign formats = "FP32,4,8,23|FP16,2,5,10|BF16,2,8,7" | split: "|" %}
+  {% for format in formats %}
+    {% assign fields = format | split: "," %}
+    <div class="bit-label"><b>{{ fields[0] }} · {{ fields[1] }} bytes</b><span>1 sign + {{ fields[2] }} exponent + {{ fields[3] }} fraction</span></div>
+    <div class="bit-strip" aria-hidden="true">
+      <i></i><i style="grid-column: span {{ fields[2] }}"></i><i style="grid-column: span {{ fields[3] }}"></i>
+    </div>
+  {% endfor %}
+  <figcaption>Each small division is one bit. Moving three bits from the fraction to the exponent takes us from FP16 to BF16.</figcaption>
+</figure>

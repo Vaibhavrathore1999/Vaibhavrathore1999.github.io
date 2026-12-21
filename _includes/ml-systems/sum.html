@@ -1,0 +1,10 @@
+<figure class="gpu-fig">
+  <strong>One output value in a matrix product</strong>
+  <div class="sum-flow" aria-hidden="true">
+    <b>Input row</b><span>2</span><span>3</span><span>1</span>
+    <b>Input column</b><span>× 4</span><span>× 5</span><span>× 6</span>
+    <b>Product</b><i>8</i><i>15</i><i>6</i>
+    <b>Running sum</b><em>8</em><em>23</em><em>29</em>
+  </div>
+  <figcaption>Multiply matching entries in the row and column. A register can hold the running sum as it changes from 8 to 23 to 29. Only the final 29 needs to be written to the output matrix.</figcaption>
+</figure>

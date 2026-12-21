@@ -1,0 +1,10 @@
+<figure class="gpu-fig">
+  <strong>Four threads for three mesh cells</strong>
+  <div class="cell-flow" aria-hidden="true">
+    <b>Thread 0</b><b>Thread 1</b><b>Thread 2</b><b>Thread 3</b>
+    <span>100,000 Pa</span><span>250,000 Pa</span><span>90,000 Pa</span><span class="skip">No cell</span>
+    <div>↓ &nbsp; Divide by 100,000 &nbsp; ↓</div><div class="skip">3 ≥ 3</div>
+    <em>1.0 bar</em><em>2.5 bar</em><em>0.9 bar</em><em class="skip">Exit</em>
+  </div>
+  <figcaption>Read down each column. Threads 0, 1 and 2 convert 100,000, 250,000 and 90,000 Pa to 1.0, 2.5 and 0.9 bar. Thread 3 fails the <code>i &lt; count</code> check before it reads any pressure.</figcaption>
+</figure>

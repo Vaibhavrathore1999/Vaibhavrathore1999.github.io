@@ -1,0 +1,22 @@
+<figure class="gpu-fig">
+  <strong>Two passes through a 16-element array</strong>
+  <fieldset class="simd">
+    <legend>Choose a loop iteration</legend>
+    <input type="radio" id="pass-zero" value="0" name="simd-pass" checked>
+    <label for="pass-zero">First pass · i = 0</label>
+    <input type="radio" id="pass-eight" value="8" name="simd-pass">
+    <label for="pass-eight">Second pass · i = 8</label>
+    {% for start in (0..1) %}
+      {% assign first = start | times: 8 %}
+      {% assign last = first | plus: 7 %}
+      <div class="lanes">
+        <b>Index</b>{% for idx in (first..last) %}<small>{{ idx }}</small>{% endfor %}
+        <b>a</b>{% for idx in (first..last) %}<span>{{ idx | plus: 1 }}</span>{% endfor %}
+        <b>+ b</b>{% for idx in (first..last) %}<span>{{ idx | plus: 1 | times: 2 }}</span>{% endfor %}
+        <b></b>{% for idx in (first..last) %}<i aria-hidden="true">↓</i>{% endfor %}
+        <b>= c</b>{% for idx in (first..last) %}<em>{{ idx | plus: 1 | times: 3 }}</em>{% endfor %}
+      </div>
+    {% endfor %}
+  </fieldset>
+  <figcaption>Read down one column to see one addition. The first pass starts with 1 + 2 = 3 at index 0. The second starts with 9 + 18 = 27 at index 8.</figcaption>
+</figure>

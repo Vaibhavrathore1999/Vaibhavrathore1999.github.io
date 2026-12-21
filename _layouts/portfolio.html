@@ -18,6 +18,9 @@
   {% if page.layout == 'essay' or page.math %}
   <link rel="stylesheet" href="{{ '/assets/css/essay.css' | relative_url }}">
   {% endif %}
+  {% if page.gpu_diagrams %}
+  <link rel="stylesheet" href="{{ '/assets/css/gpu-diagrams.css' | relative_url }}">
+  {% endif %}
   {% if page.math %}
   <script src="{{ '/assets/js/essay-math.js' | relative_url }}"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>

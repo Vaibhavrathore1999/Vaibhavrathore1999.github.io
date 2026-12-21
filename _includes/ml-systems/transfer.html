@@ -1,0 +1,14 @@
+<figure class="gpu-fig">
+  <strong>Where does the pressure tensor go?</strong>
+  <div class="device-flow" aria-hidden="true">
+    <b>CPU memory</b><b>GPU memory</b>
+    <span>pressure_cpu<small>250,000 Pa</small></span>
+    <div>.to("cuda")<i>⟶</i></div>
+    <span>pressure_gpu<small>250,000 Pa</small></span>
+    <div class="convert">↓ &nbsp; ÷ 100,000</div>
+    <em>result_cpu<small>2.5 bar</small></em>
+    <div>.cpu()<i>⟵</i></div>
+    <em>pressure_bar<small>2.5 bar</small></em>
+  </div>
+  <figcaption>Follow cell 1 clockwise. The two horizontal arrows copy the data. The vertical arrow is where the GPU converts pascals to bar. Both NumPy steps happen on the CPU.</figcaption>
+</figure>
